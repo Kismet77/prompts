@@ -2,6 +2,7 @@
 # If the repo already has a _config.yml, merge these keys into it instead.
 title: "The Sceptic’s Desk"
 url: "https://scepticsdesk.com"
+baseurl: ""
 timezone: Europe/London
 markdown: kramdown
 
