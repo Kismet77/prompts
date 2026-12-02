@@ -414,6 +414,8 @@ h2.display em{font-style:normal;color:var(--gold)}
               any email, and my address will never be sold or shared.</span>
           </label>
           <button class="btn btn--gold" type="submit">Send me the Starter Pack ✉</button>
+          <p class="signup-error" id="starter-error" role="alert" hidden
+             style="margin:12px 0 0;color:#EC745B;font-size:14px;line-height:1.5"></p>
         </form>
 
         <p class="card__foot">Double opt-in · No card · No spam</p>
@@ -874,14 +876,27 @@ document.addEventListener('DOMContentLoaded', function(){
     body.append('fields[name]',  f.querySelector('[name="fields[name]"]').value);
     body.append('ml-submit', '1');
     body.append('anticsrf', 'true');
+    var err = document.getElementById('starter-error');
+    if (err) err.hidden = true;
+    function fail(){
+      if (err) {
+        err.textContent = "That didn't go through. If you use a VPN or ad blocker, pause it and try again, or email info@scepticsdesk.com and we'll send the Starter Pack directly.";
+        err.hidden = false;
+      }
+      if (btn) { btn.disabled = false; btn.textContent = 'Send me the Starter Pack ✉'; }
+    }
+    // Read MailerLite's reply so a blocked or rejected signup shows an error
+    // instead of sending the visitor to the confirm page.
     fetch(f.action, {
       method: 'POST',
-      mode: 'no-cors',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: body.toString()
-    }).catch(function(){}).then(function(){
-      window.location.href = '/confirm.html';
-    });
+    }).then(function(r){ return r.json(); })
+      .then(function(d){
+        if (d && d.success) { window.location.href = '/confirm.html'; }
+        else { fail(); }
+      })
+      .catch(fail);
   });
 });
 </script></body>
