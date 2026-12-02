@@ -82,6 +82,8 @@
         </label>
       </form>
 
+      <p class="wb-form-error" id="brief-error" role="alert" hidden
+         style="margin:12px 0 0;color:#EC745B;font-size:14px;line-height:1.5"></p>
       <p class="wb-form-done" id="brief-done" role="status" hidden>Thanks, you're on the list. The next brief will land in your inbox.</p>
     </section>
 
@@ -97,14 +99,28 @@
         body.append('fields[email]', f.querySelector('[name="fields[email]"]').value);
         body.append('ml-submit', '1');
         body.append('anticsrf', 'true');
+        var err = document.getElementById('brief-error');
+        if (err) err.hidden = true;
+        function fail(){
+          if (err) {
+            err.textContent = "That didn't go through. If you use a VPN or ad blocker, pause it and try again, or email info@scepticsdesk.com to be added.";
+            err.hidden = false;
+          }
+          btn.disabled = false; btn.textContent = 'Get the Weekly Brief';
+        }
+        // Read MailerLite's reply so a blocked or rejected signup shows an error.
         fetch(f.action, {
-          method: 'POST', mode: 'no-cors',
+          method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: body.toString()
-        }).catch(function(){}).then(function(){
-          f.hidden = true;
-          document.getElementById('brief-done').hidden = false;
-        });
+        }).then(function(r){ return r.json(); })
+          .then(function(d){
+            if (d && d.success) {
+              f.hidden = true;
+              document.getElementById('brief-done').hidden = false;
+            } else { fail(); }
+          })
+          .catch(fail);
       });
     })();
     </script>
