@@ -1,0 +1,57 @@
+---
+layout: brief
+issue: 11
+kicker: "The Sceptic's Method"
+title: "Question the backtest before you trust the strategy."
+summary: "A rising equity curve is the one thing every shared strategy has in common. This week: the questions to ask about how a backtest was made before you treat it as evidence."
+takeaway_1: "A backtest shows how a set of rules behaved on data someone chose. Ask how it was made before you ask how it did."
+takeaway_2: "If you test a strategy yourself, fix the rules first. Changing them mid-test is the same fitting you doubted in someone else's report."
+---
+
+<p>Sooner or later someone shows you a strategy that works. A smooth equity curve climbing from left to right. A screenshot of a month of green days. A backtest report with a long table of figures and a short explanation.</p>
+
+<p>The instinct is to ask whether it's any good. The better question is what you're actually looking at.</p>
+
+<p><strong>A backtest is a claim, not evidence.</strong> It describes how a set of rules would have behaved on data someone chose, tested by someone who wanted it to work. A screenshot is less than that: one window, from one account, picked from all the windows that weren't shared.</p>
+
+<blockquote class="weak-prompt">
+  <p>"Here's a backtest of a strategy. Does it look good?"</p>
+</blockquote>
+
+<p>"Look good" invites the AI coach to read the headline figures back to you with approval. A rising curve looks good. That's what it was chosen for. You'll get a polite summary of the results and nothing about how they were produced.</p>
+
+<h2>Ask how the result was made, not what it was</h2>
+
+<p>Most of what goes wrong with a backtest is invisible in the curve. The rules were adjusted until the past fitted them. The test period happened to suit the idea. Costs, spreads, and slippage were left out. Trades were assumed to fill at prices nobody could have got. Versions of the strategy that didn't work were tested and quietly dropped.</p>
+
+<p>None of these appear as a warning on the chart. They appear as questions the report doesn't answer.</p>
+
+<h2>A prompt that does the job</h2>
+
+<p>Say you've been shown a hypothetical breakout strategy on a currency pair, with a backtest report and a few screenshots.</p>
+
+<blockquote>
+  <p>"Here is a strategy and its backtest: [the rules as written, the market and timeframe, the test period, and the results as reported]. Don't judge whether the results are good. Instead: 1. List the questions this report leaves unanswered about how the test was run, including data, costs, fills, and how many versions were tried. 2. Point out any rules that look tuned to fit this particular period. 3. Describe the market conditions in which these rules would be expected to struggle, and say whether the test period included them. 4. Tell me what I would need to see before treating this as evidence rather than a sales document."</p>
+</blockquote>
+
+<p>Three parts carry the weight:</p>
+
+<ol class="attack-list">
+  <li>Ruling out "are the results good" stops the AI coach admiring the curve and points it at the method behind it.</li>
+  <li>Asking about tuned rules surfaces the oddly specific settings, such as an exact indicator length or one excluded session, that often mean the rules were fitted to the past.</li>
+  <li>Asking where the rules should struggle gives you something to check, rather than an opinion to accept.</li>
+</ol>
+
+<h2>What to do with the answer</h2>
+
+<ol class="attack-list">
+  <li><strong>The open questions have answers you can check.</strong> Ask for them: the full report, the cost assumptions, and a period the rules weren't built on. If the answers arrive, you have something to evaluate.</li>
+  <li><strong>The open questions can't be answered.</strong> Treat the strategy as an idea, not a result. It might still be worth testing yourself, on a demo account, with your own costs.</li>
+  <li><strong>The rules only hold up in the window shown.</strong> Pass. A strategy that needs one particular stretch of the past is describing that stretch, not the market.</li>
+</ol>
+
+<p>If you do decide to test it, write the rules down before you start and don't change them during the test. The moment you adjust a setting because a few trades went against it, you're doing the same fitting you were sceptical of in someone else's report.</p>
+
+<p>And keep screenshots in proportion. A screenshot shows that a moment happened. It doesn't show what came before it, after it, or instead of it.</p>
+
+<p>Next week: <strong>post-trade review, asking AI what you got right for the wrong reasons.</strong></p>
